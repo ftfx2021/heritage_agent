@@ -1,0 +1,301 @@
+/**
+ * 页面头部样式 - 新中式简约风格
+ * 统一的面包屑 + 标题头部，参考中国非遗网风格
+ */
+
+/* 方正清刻本悦宋 字体已在 global.css 中全局引入 */
+
+/* 页面头部 */
+.page-header {
+  background: transparent;
+  padding: 24px 0 32px;
+}
+
+.page-header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+/* 面包屑 */
+.page-breadcrumb {
+  font-size: 13px;
+  color: #999;
+  margin-bottom: 28px;
+}
+
+.page-breadcrumb a {
+  color: #999;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.page-breadcrumb a:hover {
+  color: #D4282D;
+}
+
+.page-breadcrumb .separator {
+  margin: 0 8px;
+  color: #ccc;
+}
+
+.page-breadcrumb .current {
+  color: #333;
+}
+
+/* 页面标题 */
+.page-title-row {
+  text-align: center;
+}
+
+.page-title {
+  font-family: 'FZQingKeBenYueSong', 'Noto Serif SC', serif;
+  font-size: 32px;
+  color: #2C2C2C;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  letter-spacing: 0;
+}
+
+.page-title .title-text {
+  letter-spacing: 6px;
+  margin-right: -6px; /* 抵消最后一个字的 letter-spacing */
+}
+
+.page-title .deco {
+  display: flex;
+  align-items: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.page-title .deco img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.page-title .deco-right {
+  transform: scaleX(-1);
+}
+
+/* 搜索筛选栏 */
+.page-filter-bar {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 40px;
+  background: transparent;
+}
+
+.page-filter-bar .filter-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.page-filter-bar .filter-row + .filter-row {
+  margin-top: 12px;
+}
+
+/* 筛选标签按钮 - 中式边框风格 */
+.filter-tag {
+  padding: 10px 28px;
+  border: 1px solid #c9c0b4;
+  background: #fff;
+  color: #333;
+  font-size: 13px;
+  cursor: pointer;
+  border-radius: 0;
+  font-family: 'FZQingKeBenYueSong', 'Noto Serif SC', serif;
+  letter-spacing: 2px;
+  position: relative;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+/* 四角装饰 */
+.filter-tag::before,
+.filter-tag::after {
+  content: '';
+  position: absolute;
+  width: calc(100% - 16px);
+  height: calc(100% - 16px);
+  pointer-events: none;
+}
+
+.filter-tag::before {
+  top: 4px;
+  left: 4px;
+  border-top: 1px solid #c9c0b4;
+  border-left: 1px solid #c9c0b4;
+}
+
+.filter-tag::after {
+  bottom: 4px;
+  right: 4px;
+  border-bottom: 1px solid #c9c0b4;
+  border-right: 1px solid #c9c0b4;
+}
+
+.filter-tag:hover {
+  background: #faf6f3;
+  color: #8B4513;
+  border-color: #a89888;
+}
+
+.filter-tag:hover::before,
+.filter-tag:hover::after {
+  border-color: #a89888;
+}
+
+.filter-tag.active {
+  background: #8B1A1A;
+  border-color: #8B1A1A;
+  color: #fff;
+}
+
+.filter-tag.active::before,
+.filter-tag.active::after {
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* 筛选栏内 Ant Design 输入框 - 中式边框风格 */
+.page-filter-bar .ant-input-affix-wrapper,
+.page-filter-bar .ant-input {
+  border-radius: 0 !important;
+  border-color: #c9c0b4 !important;
+  font-family: 'FZQingKeBenYueSong', 'Noto Serif SC', serif;
+  letter-spacing: 1px;
+}
+
+.page-filter-bar .ant-input-affix-wrapper:hover,
+.page-filter-bar .ant-input:hover {
+  border-color: #a89888 !important;
+}
+
+.page-filter-bar .ant-input-affix-wrapper:focus,
+.page-filter-bar .ant-input-affix-wrapper-focused,
+.page-filter-bar .ant-input:focus {
+  border-color: #8B1A1A !important;
+  box-shadow: 0 0 0 2px rgba(139, 26, 26, 0.1) !important;
+}
+
+/* 筛选栏内 Ant Design 下拉框 - 中式边框风格 */
+.page-filter-bar .ant-select .ant-select-selector {
+  border-radius: 0 !important;
+  border-color: #c9c0b4 !important;
+  font-family: 'FZQingKeBenYueSong', 'Noto Serif SC', serif;
+  letter-spacing: 1px;
+}
+
+.page-filter-bar .ant-select:hover .ant-select-selector {
+  border-color: #a89888 !important;
+}
+
+.page-filter-bar .ant-select-focused .ant-select-selector {
+  border-color: #8B1A1A !important;
+  box-shadow: 0 0 0 2px rgba(139, 26, 26, 0.1) !important;
+}
+
+/* Ant Design Checkbox 中式风格 */
+.page-filter-bar .ant-checkbox-wrapper {
+  font-family: 'FZQingKeBenYueSong', 'Noto Serif SC', serif;
+  letter-spacing: 1px;
+}
+
+.page-filter-bar .ant-checkbox-checked .ant-checkbox-inner {
+  background-color: #8B1A1A !important;
+  border-color: #8B1A1A !important;
+}
+
+.page-filter-bar .ant-checkbox:hover .ant-checkbox-inner {
+  border-color: #8B1A1A !important;
+}
+
+/* 页面内容区 */
+.page-body {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 40px 60px;
+  min-height: 60vh;
+}
+
+/* 分页 */
+.page-pagination {
+  display: flex;
+  justify-content: center;
+  padding: 40px 0 20px;
+}
+
+.page-pagination :deep(.ant-pagination-item-active) {
+  border-color: #D4282D;
+  background: #D4282D;
+}
+
+.page-pagination :deep(.ant-pagination-item-active a) {
+  color: #fff;
+}
+
+.page-pagination :deep(.ant-pagination-item:hover) {
+  border-color: #D4282D;
+}
+
+.page-pagination :deep(.ant-pagination-item:hover a) {
+  color: #D4282D;
+}
+
+/* 空状态 */
+.page-empty {
+  text-align: center;
+  padding: 80px 20px;
+  color: #999;
+}
+
+.page-empty p {
+  font-size: 16px;
+  margin-top: 16px;
+}
+
+/* 标题分割线 */
+.title-divider {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-top: 16px;
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.divider-ornament {
+  width: 30px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.divider-line {
+  flex: 1;
+  height: 1px;
+  background: #d3d4d3;
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+  .page-header-inner {
+    padding: 0 20px;
+  }
+  .page-filter-bar {
+    padding: 16px 20px;
+  }
+  .page-body {
+    padding: 20px 20px 40px;
+  }
+  .page-title {
+    font-size: 24px;
+    letter-spacing: 4px;
+  }
+}

@@ -1,0 +1,176 @@
+spring:
+  application:
+    name: springboot
+  
+  # 数据源配置
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/heritage_db_agent?useUnicode=true&characterEncoding=utf-8&allowMultiQueries=true&useSSL=false&serverTimezone=GMT%2b8&allowPublicKeyRetrieval=true
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:CHANGE_ME}
+  
+  # 安全配置
+  security:
+    user:
+      name: ${SPRING_SECURITY_USER_NAME:admin}
+      password: ${SPRING_SECURITY_USER_PASSWORD:CHANGE_ME}
+  main:
+    allow-bean-definition-overriding: true
+
+  
+  # Web配置
+  mvc:
+    static-path-pattern: /**  # 允许根路径访问静态资源
+  web:
+    resources:
+      static-locations: classpath:/static/, file:./files/  # 添加files目录
+  
+  # 文件上传配置
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 500MB
+      max-request-size: 500MB
+  
+  # JSON配置
+  jackson:
+    default-property-inclusion: non_empty
+  
+  # Spring AI配置
+  ai:
+    deepseek:
+      api-key: ${DEEPSEEK_API_KEY:CHANGE_ME}
+      chat:
+        base-url: https://api.deepseek.com
+        options:
+          model: deepseek-chat
+
+    # Spring AI OpenAI（SiliconFlow）配置
+    openai:
+      api-key: ${OPENAI_API_KEY:CHANGE_ME}
+      base-url: ${OPENAI_BASE_URL:https://api.siliconflow.cn}
+      chat:
+        completions-path: /v1/chat/completions
+        options:
+          model: Pro/MiniMaxAI/MiniMax-M2.5
+          temperature: 0.7
+          max-tokens: 2000000
+      embedding:
+        options:
+          model: Qwen/Qwen3-Embedding-4B
+
+    # Milvus 向量数据库配置
+    vectorstore:
+      milvus:
+        client:
+          host: localhost
+          port: 19530
+        database-name: default
+        collection-name: heritage_knowledge
+        embedding-dimension: 2560
+        index-type: ivf-flat
+        metric-type: cosine
+        initialize-schema: true
+
+    # MCP 客户端配置
+    mcp:
+      client:
+        enabled: false
+        version: 1.0.0
+        type: sync
+        streamable-http:
+          connections:
+            xiaohongshu-mcp:
+              url: http://localhost:18060
+              endpoint: /mcp
+
+
+# 服务器配置
+server:
+  port: 8889
+  servlet:
+    context-path: /
+
+# MyBatis-Plus配置
+mybatis-plus:
+  mapper-locations: classpath:/mapper/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+# SpringDoc配置
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operation`  `s-sorter: alpha
+    enabled: true
+  api-docs:
+    path: /v3/api-docs
+    enabled: true
+  enable-spring-security: false
+  paths-to-match: /**
+  packages-to-scan: org.example.springboot
+
+# Knife4j配置
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+  basic:
+    enable: true
+    username: ${KNIFE4J_BASIC_USERNAME:admin}
+    password: ${KNIFE4J_BASIC_PASSWORD:CHANGE_ME}
+
+# JWT配置
+jwt:
+  secret: ${JWT_SECRET:CHANGE_ME}
+  expiration: 86400000  # 24小时（毫秒）
+  refresh-expiration: 604800000  # 7天（毫秒）
+  header: Authorization  # token头部名称
+  token-prefix: "Bearer "  # token前缀
+
+
+# 文件管理配置
+file:
+  upload:
+    path: ./files
+    maxSize: 524288000  # 500MB (500 * 1024 * 1024)
+
+# Milvus 连接配置（自定义）
+milvus:
+  host: 127.0.0.1
+  port: 19530
+
+# 非遗知识库配置
+knowledge:
+  auto-load: true
+  startup-delay-seconds: 5
+  load-from-database: true
+  auto-import-files: true
+  import-delay-seconds: 3
+
+# SearchAPI 搜索配置
+search:
+  api:
+    key: ${SEARCH_API_KEY:CHANGE_ME}
+
+# AI 视觉识别配置
+ai-vision:
+  model: Qwen/Qwen3-VL-32B-Instruct
+  max-tokens: 2000
+  temperature: 0.7
+  detail: low
+  max-image-pixels: 1048576  # 1024*1024
+  connect-timeout: 15000
+  read-timeout: 120000
+
+# AI 图片生成配置
+ai-image:
+  model: Qwen/Qwen-Image
+  num-inference-steps: 4
+  default-size: 1024x1024
+  save-dir: files/bussiness/ai_generated
+  access-path-prefix: /files/bussiness/ai_generated/
+  connect-timeout: 15000
+  read-timeout: 120000

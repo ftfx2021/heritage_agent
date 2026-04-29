@@ -1,0 +1,514 @@
+/**
+ * 后台管理系统 - 非遗主题全局样式覆盖
+ * 在 BackendLayout.vue 中引入，统一所有后台页面风格
+ */
+
+/* ========== 基础变量 ========== */
+.backend-layout {
+  --heritage-red: #D4282D;
+  --heritage-dark-red: #8B1A1A;
+  --heritage-gold: #c5a572;
+  --heritage-border: #e8e0d4;
+  --heritage-bg: #f5f2ed;
+  --heritage-card-bg: #fff;
+  --heritage-text: #2C2C2C;
+  --heritage-text-secondary: #666;
+  --heritage-text-muted: #999;
+  --heritage-font: 'FZQingKeBenYueSong', 'Noto Serif SC', serif;
+}
+
+/* ========== 页面标题栏 ========== */
+.backend-layout .page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--heritage-border);
+}
+
+.backend-layout .page-header h2 {
+  font-family: var(--heritage-font);
+  font-size: 18px;
+  color: var(--heritage-text);
+  letter-spacing: 2px;
+  margin: 0;
+}
+
+.backend-layout .page-header h2 i {
+  margin-right: 8px;
+  color: var(--heritage-dark-red);
+}
+
+/* ========== Ant Design Card ========== */
+.backend-layout .ant-card {
+  border-radius: 0 !important;
+  border-color: var(--heritage-border) !important;
+  box-shadow: none !important;
+}
+
+.backend-layout .ant-card-head {
+  border-bottom-color: var(--heritage-border) !important;
+  font-family: var(--heritage-font);
+  letter-spacing: 1px;
+}
+
+.backend-layout .ant-card-hoverable:hover {
+  border-color: var(--heritage-red) !important;
+  box-shadow: none !important;
+}
+
+/* ========== Ant Design Table ========== */
+.backend-layout .ant-table {
+  border-radius: 0 !important;
+}
+
+.backend-layout .ant-table-wrapper .ant-table-thead > tr > th,
+.backend-layout .ant-table-wrapper .ant-table-thead > tr > td {
+  background: url('../assets/table-head.png') center/cover no-repeat !important;
+  border-bottom: 1px solid var(--heritage-border) !important;
+  color: #fff !important;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.backend-layout .ant-table-wrapper .ant-table-tbody > tr > td {
+  border-bottom: 1px solid #f0ebe4 !important;
+  font-size: 13px;
+  color: var(--heritage-text-secondary);
+}
+
+.backend-layout .ant-table-wrapper .ant-table-tbody > tr:hover > td {
+  background: rgba(212, 40, 45, 0.02) !important;
+}
+
+.backend-layout .ant-table-wrapper .ant-table-tbody > tr.ant-table-row-selected > td {
+  background: rgba(212, 40, 45, 0.04) !important;
+}
+
+/* 分页器 */
+.backend-layout .ant-pagination .ant-pagination-item-active {
+  border-color: var(--heritage-red) !important;
+}
+
+.backend-layout .ant-pagination .ant-pagination-item-active a {
+  color: var(--heritage-red) !important;
+}
+
+.backend-layout .ant-pagination .ant-pagination-item:hover {
+  border-color: var(--heritage-red) !important;
+}
+
+.backend-layout .ant-pagination .ant-pagination-item:hover a {
+  color: var(--heritage-red) !important;
+}
+
+/* ========== Ant Design Button ========== */
+.backend-layout .ant-btn-primary {
+  background: var(--heritage-dark-red) !important;
+  border-color: var(--heritage-dark-red) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  letter-spacing: 1px;
+  position: relative;
+}
+
+.backend-layout .ant-btn-primary::before,
+.backend-layout .ant-btn-primary::after {
+  content: '';
+  position: absolute;
+  width: calc(100% - 14px);
+  height: calc(100% - 14px);
+  pointer-events: none;
+}
+
+.backend-layout .ant-btn-primary::before {
+  top: 4px;
+  left: 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+  border-left: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.backend-layout .ant-btn-primary::after {
+  bottom: 4px;
+  right: 4px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  border-right: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.backend-layout .ant-btn-primary:hover,
+.backend-layout .ant-btn-primary:focus {
+  background: var(--heritage-red) !important;
+  border-color: var(--heritage-red) !important;
+}
+
+.backend-layout .ant-btn-primary:hover::before,
+.backend-layout .ant-btn-primary:hover::after {
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.backend-layout .ant-btn-default {
+  border-radius: 0 !important;
+  border-color: var(--heritage-border) !important;
+  color: var(--heritage-text-secondary) !important;
+  position: relative;
+}
+
+.backend-layout .ant-btn-default::before,
+.backend-layout .ant-btn-default::after {
+  content: '';
+  position: absolute;
+  width: calc(100% - 14px);
+  height: calc(100% - 14px);
+  pointer-events: none;
+}
+
+.backend-layout .ant-btn-default::before {
+  top: 4px;
+  left: 4px;
+  border-top: 1px solid #d9d0c4;
+  border-left: 1px solid #d9d0c4;
+}
+
+.backend-layout .ant-btn-default::after {
+  bottom: 4px;
+  right: 4px;
+  border-bottom: 1px solid #d9d0c4;
+  border-right: 1px solid #d9d0c4;
+}
+
+.backend-layout .ant-btn-default:hover {
+  border-color: var(--heritage-red) !important;
+  color: var(--heritage-red) !important;
+}
+
+.backend-layout .ant-btn-default:hover::before,
+.backend-layout .ant-btn-default:hover::after {
+  border-color: rgba(212, 40, 45, 0.3);
+}
+
+.backend-layout .ant-btn-dangerous,
+.backend-layout .ant-btn-danger {
+  border-radius: 0 !important;
+}
+
+.backend-layout .ant-btn-link {
+  color: var(--heritage-dark-red) !important;
+}
+
+.backend-layout .ant-btn-link:hover {
+  color: var(--heritage-red) !important;
+}
+
+/* ========== Ant Design Input / Select ========== */
+.backend-layout .ant-input,
+.backend-layout .ant-input-affix-wrapper,
+.backend-layout .ant-select-selector,
+.backend-layout .ant-picker {
+  border-radius: 0 !important;
+  border-color: var(--heritage-border) !important;
+}
+
+.backend-layout .ant-input:hover,
+.backend-layout .ant-input-affix-wrapper:hover,
+.backend-layout .ant-select-selector:hover,
+.backend-layout .ant-picker:hover {
+  border-color: var(--heritage-red) !important;
+}
+
+.backend-layout .ant-input:focus,
+.backend-layout .ant-input-focused,
+.backend-layout .ant-input-affix-wrapper:focus,
+.backend-layout .ant-input-affix-wrapper-focused,
+.backend-layout .ant-select-focused .ant-select-selector,
+.backend-layout .ant-picker-focused {
+  border-color: var(--heritage-red) !important;
+  box-shadow: 0 0 0 2px rgba(212, 40, 45, 0.1) !important;
+}
+
+.backend-layout .ant-input-group-addon {
+  border-radius: 0 !important;
+}
+
+/* ========== Ant Design Modal ========== */
+.ant-modal .ant-modal-content {
+  border-radius: 0 !important;
+}
+
+.ant-modal .ant-modal-header {
+  border-radius: 0 !important;
+  border-bottom: 1px solid #e8e0d4 !important;
+}
+
+.ant-modal .ant-modal-title {
+  font-family: 'FZQingKeBenYueSong', 'Noto Serif SC', serif;
+  letter-spacing: 1px;
+  color: #2C2C2C;
+}
+
+.ant-modal .ant-modal-footer {
+  border-top: 1px solid #e8e0d4 !important;
+}
+
+.ant-modal .ant-modal-footer .ant-btn-primary {
+  background: #8B1A1A !important;
+  border-color: #8B1A1A !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  position: relative;
+}
+
+.ant-modal .ant-modal-footer .ant-btn-primary::before,
+.ant-modal .ant-modal-footer .ant-btn-primary::after {
+  content: '';
+  position: absolute;
+  width: calc(100% - 14px);
+  height: calc(100% - 14px);
+  pointer-events: none;
+}
+
+.ant-modal .ant-modal-footer .ant-btn-primary::before {
+  top: 4px;
+  left: 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+  border-left: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.ant-modal .ant-modal-footer .ant-btn-primary::after {
+  bottom: 4px;
+  right: 4px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  border-right: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.ant-modal .ant-modal-footer .ant-btn-primary:hover {
+  background: #D4282D !important;
+  border-color: #D4282D !important;
+}
+
+.ant-modal .ant-modal-footer .ant-btn-default {
+  border-radius: 0 !important;
+  border-color: #e8e0d4 !important;
+  position: relative;
+}
+
+.ant-modal .ant-modal-footer .ant-btn-default::before,
+.ant-modal .ant-modal-footer .ant-btn-default::after {
+  content: '';
+  position: absolute;
+  width: calc(100% - 14px);
+  height: calc(100% - 14px);
+  pointer-events: none;
+}
+
+.ant-modal .ant-modal-footer .ant-btn-default::before {
+  top: 4px;
+  left: 4px;
+  border-top: 1px solid #d9d0c4;
+  border-left: 1px solid #d9d0c4;
+}
+
+.ant-modal .ant-modal-footer .ant-btn-default::after {
+  bottom: 4px;
+  right: 4px;
+  border-bottom: 1px solid #d9d0c4;
+  border-right: 1px solid #d9d0c4;
+}
+
+.ant-modal .ant-modal-footer .ant-btn-default:hover {
+  border-color: #D4282D !important;
+  color: #D4282D !important;
+}
+
+/* ========== Ant Design Tag ========== */
+.backend-layout .ant-tag {
+  border-radius: 0 !important;
+  letter-spacing: 1px;
+}
+
+/* ========== Ant Design Form ========== */
+.backend-layout .ant-form-item-label > label {
+  color: var(--heritage-text-secondary);
+  font-size: 13px;
+}
+
+/* ========== Ant Design Tabs ========== */
+.backend-layout .ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn {
+  color: var(--heritage-red) !important;
+}
+
+.backend-layout .ant-tabs-ink-bar {
+  background: var(--heritage-red) !important;
+}
+
+.backend-layout .ant-tabs-tab:hover {
+  color: var(--heritage-red) !important;
+}
+
+/* ========== Ant Design Descriptions ========== */
+.backend-layout .ant-descriptions-header {
+  font-family: var(--heritage-font);
+}
+
+/* ========== Ant Design Switch ========== */
+.backend-layout .ant-switch-checked {
+  background: var(--heritage-dark-red) !important;
+}
+
+/* ========== Ant Design Checkbox / Radio ========== */
+.backend-layout .ant-checkbox-checked .ant-checkbox-inner {
+  background-color: var(--heritage-dark-red) !important;
+  border-color: var(--heritage-dark-red) !important;
+}
+
+.backend-layout .ant-radio-checked .ant-radio-inner {
+  border-color: var(--heritage-dark-red) !important;
+}
+
+.backend-layout .ant-radio-checked .ant-radio-inner::after {
+  background-color: var(--heritage-dark-red) !important;
+}
+
+/* ========== Ant Design Dropdown ========== */
+.ant-dropdown .ant-dropdown-menu-item:hover {
+  background: rgba(212, 40, 45, 0.04) !important;
+}
+
+.ant-dropdown .ant-dropdown-menu-item-selected {
+  color: #D4282D !important;
+  background: rgba(212, 40, 45, 0.06) !important;
+}
+
+/* ========== Ant Design Message / Notification ========== */
+.ant-message .ant-message-notice-content {
+  border-radius: 0 !important;
+}
+
+/* ========== Ant Design Popconfirm ========== */
+.ant-popover .ant-popover-inner {
+  border-radius: 0 !important;
+}
+
+.ant-popconfirm .ant-btn-primary {
+  background: #8B1A1A !important;
+  border-color: #8B1A1A !important;
+  border-radius: 0 !important;
+}
+
+/* ========== Ant Design Upload ========== */
+.backend-layout .ant-upload.ant-upload-select,
+.backend-layout .ant-upload-list-item {
+  border-radius: 0 !important;
+}
+
+/* ========== Ant Design Badge ========== */
+.backend-layout .ant-badge-status-processing {
+  background-color: var(--heritage-red);
+}
+
+/* ========== 搜索区域通用样式 ========== */
+.backend-layout .search-section,
+.backend-layout .search-card {
+  background: var(--heritage-card-bg);
+  border: 1px solid var(--heritage-border);
+  padding: 16px 20px;
+  margin-bottom: 16px;
+}
+
+.backend-layout .search-card.ant-card {
+  margin-bottom: 16px;
+}
+
+/* ========== 表格卡片通用样式 ========== */
+.backend-layout .table-card.ant-card {
+  margin-bottom: 0;
+}
+
+/* ========== 统计卡片 ========== */
+.backend-layout .stat-card .stat-value,
+.backend-layout .ant-statistic-content-value {
+  font-family: var(--heritage-font);
+}
+
+/* ========== 金额高亮 ========== */
+.backend-layout span[style*="color: #ff4d4f"],
+.backend-layout span[style*="color: red"] {
+  color: var(--heritage-red) !important;
+}
+
+/* ========== Ant Design Drawer ========== */
+.ant-drawer .ant-drawer-header {
+  border-bottom: 1px solid #e8e0d4 !important;
+}
+
+.ant-drawer .ant-drawer-title {
+  font-family: 'FZQingKeBenYueSong', 'Noto Serif SC', serif;
+  letter-spacing: 1px;
+}
+
+.ant-drawer .ant-drawer-footer {
+  border-top: 1px solid #e8e0d4 !important;
+}
+
+/* ========== 滚动条 ========== */
+.backend-layout ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.backend-layout ::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.backend-layout ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ========== Ant Design Confirm Modal ========== */
+.ant-modal-confirm .ant-modal-content {
+  border-radius: 0 !important;
+}
+
+.ant-modal-confirm .ant-btn-primary {
+  background: #8B1A1A !important;
+  border-color: #8B1A1A !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.ant-modal-confirm .ant-btn-primary:hover {
+  background: #D4282D !important;
+  border-color: #D4282D !important;
+}
+
+.ant-modal-confirm .ant-btn-default {
+  border-radius: 0 !important;
+  border-color: #e8e0d4 !important;
+}
+
+/* ========== Ant Design Select Dropdown (portal) ========== */
+.ant-select-dropdown {
+  border-radius: 0 !important;
+}
+
+.ant-select-dropdown .ant-select-item-option-selected {
+  background: rgba(212, 40, 45, 0.06) !important;
+}
+
+.ant-select-dropdown .ant-select-item-option-active {
+  background: rgba(212, 40, 45, 0.04) !important;
+}
+
+/* ========== Ant Design DatePicker Dropdown ========== */
+.ant-picker-dropdown .ant-picker-panel-container {
+  border-radius: 0 !important;
+}
+
+.ant-picker-dropdown .ant-picker-cell-selected .ant-picker-cell-inner {
+  background: #8B1A1A !important;
+}
+
+.ant-picker-dropdown .ant-picker-today-btn {
+  color: #D4282D !important;
+}

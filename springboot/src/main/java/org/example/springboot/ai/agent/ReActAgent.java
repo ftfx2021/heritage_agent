@@ -1,0 +1,44 @@
+package org.example.springboot.ai.agent;
+
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.extern.slf4j.Slf4j;
+
+/**
+ * ReAct (Reasoning and Acting) 模式的代理抽象类
+ * 
+ * 参考项目: src/main/java/com/yupi/yuaiagent/agent/ReActAgent.java
+ */
+@EqualsAndHashCode(callSuper = true)
+@Data
+@Slf4j
+public abstract class ReActAgent extends BaseAgent {
+
+    /**
+     * 思考阶段：处理当前状态并决定下一步行动
+     *
+     * @return 是否需要执行行动
+     */
+    public abstract boolean think();
+
+    /**
+     * 行动阶段：执行决定的行动
+     *
+     * @return 行动执行结果
+     */
+    public abstract String act();
+
+    /**
+     * 执行单个步骤：思考和行动
+     */
+    @Override
+    public String step() {
+        // 思考
+        boolean shouldAct = think();
+        if (!shouldAct) {
+            return "思考完成 - 无需行动";
+        }
+        // 行动
+        return act();
+    }
+}

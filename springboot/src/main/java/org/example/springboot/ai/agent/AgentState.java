@@ -1,0 +1,29 @@
+package org.example.springboot.ai.agent;
+
+/**
+ * 代理执行状态的枚举类
+ *
+ * 参考项目: src/main/java/com/yupi/yuaiagent/agent/model/AgentState.java
+ */
+public enum AgentState {
+
+    /**
+     * 空闲状态
+     */
+    IDLE,
+
+    /**
+     * 运行中状态
+     */
+    RUNNING,
+
+    /**
+     * 已完成状态
+     */
+    FINISHED,
+
+    /**
+     * 错误状态
+     */
+    ERROR
+}

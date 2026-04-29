@@ -1,0 +1,25 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
+
+# Root artifacts
+*.7z
+
+# Spring Boot
+springboot/target/
+springboot/.idea/
+springboot/.m2/
+springboot/files/
+springboot/*.iml
+
+# Vue
+vue3/node_modules/
+vue3/dist/
+vue3/.git/
+vue3/.git_local_backup/
+
+# Secrets
+xiaohongshu-mcp-windows-amd64/cookies.json
+springboot/src/main/resources/application-local.yml
+springboot/src/main/resources/application-prod.yml
